@@ -1,0 +1,16 @@
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.header.light {
+    background-color: #f0f0f0;
+    color: #000;
+}
+
+.header.dark {
+    background-color: #372929;
+    color: #cfcdcd;
+}

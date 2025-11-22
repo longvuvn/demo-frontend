@@ -1,24 +1,42 @@
-import logo from './logo.svg';
 import './App.css';
+import StudentList from './pages/StudentList';
+import TodoItem from './components/TodoItem';
+import TodoList from './components/TodoList';
+import TodoPage from './pages/TodoPage';
+import ThemeProvider from './hooks/theme/ThemeProvider';
+import Header from './components/Header';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import Home from './pages/Home';
+import Contact from './pages/Contact';
+import Navbar from './components/Navbar';
+import User from './pages/User';
+import AuthProvider from './hooks/auth/AuthProvider';
+import Login from './pages/Login';
+import PrivateRoute from './routers/private';
+import Dashboard from './pages/Dashboard';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path='/home' element={<Home />} />
+          <Route path='/login' element={<Login />} />
+          <Route path='/contact' element={
+            <PrivateRoute allowedRoles={['admin']}>
+              <Contact />
+            </PrivateRoute>
+          } />
+          <Route path='/users/:id' element={<User />} />
+          <Route path='/dashboard' element={
+            <PrivateRoute>
+              <Dashboard />
+            </PrivateRoute>
+          } />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
